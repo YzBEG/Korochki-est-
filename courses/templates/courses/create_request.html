@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Новая заявка - Корочки.есть{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/courses.css' %}">
+{% endblock %}
+{% block content %}
+<div class="content-section">
+    <h1 class="section-title">Подать заявку на обучение</h1>
+    <div class="request-form">
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">{{ form.course.label }}</label>
+                {{ form.course }}
+                {% if form.course.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.course.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label class="form-label">{{ form.desired_start_date.label }}</label>
+                {{ form.desired_start_date }}
+                <small>Формат: ДД.ММ.ГГГГ</small>
+                {% if form.desired_start_date.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.desired_start_date.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label class="form-label">{{ form.payment_method.label }}</label>
+                <div>
+                    {% for choice in form.payment_method %}
+                        <div class="form-check">
+                            {{ choice.tag }}
+                            <label class="form-check-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% if form.payment_method.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.payment_method.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            <button type="submit" class="submit-btn">Отправить заявку</button>
+        </form>
+    </div>
+    <div class="back-link">
+        <a href="{% url 'my_requests' %}">← Вернуться к моим заявкам</a>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.getElementById('id_desired_start_date');
+    if (dateInput) {
+        dateInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '.' + value.substring(2);
+            }
+            if (value.length >= 5) {
+                value = value.substring(0, 5) + '.' + value.substring(5, 9);
+            }
+            e.target.value = value.substring(0, 10);
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная - Корочки.есть{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h1>Корочки.есть</h1>
+    <p>Портал онлайн-курсов дополнительного профессионального образования</p>
+    
+    {% if user.is_authenticated %}
+        <p class="greeting">Добро пожаловать, {{ user.first_name }}!</p>
+    {% else %}
+        <p class="greeting">Зарегистрируйтесь, чтобы получить доступ к курсам</p>
+    {% endif %}
+</div>
+
+<div class="simple-slider">
+    <div class="slider-wrapper">
+        <div class="slider" id="slider">
+            <div class="slide">Курс 1: Основы алгоритмизации и программирования</div>
+            <div class="slide">Курс 2: Основы веб-дизайна</div>
+            <div class="slide">Курс 3: Основы проектирования баз данных</div>
+        </div>
+    </div>
+    
+    <div class="slider-buttons">
+        <button class="slider-btn" id="prevBtn">←</button>
+        <button class="slider-btn" id="nextBtn">→</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/slider.js' %}"></script>
+{% endblock %}

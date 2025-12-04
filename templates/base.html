@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Корочки.есть{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/courses.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'index' %}" class="logo">Корочки.есть</a>
+            </div>
+            <div class="header-right">
+                {% if user.is_authenticated %}
+                    <div class="auth-buttons">
+                        <a href="{% url 'my_requests' %}" class="nav-btn">Мои заявки</a>
+                        <a href="{% url 'create_request' %}" class="nav-btn">Новая заявка</a>
+                        <span class="username">{{ user.username }}</span>
+                        <form action="{% url 'logout' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="logout-btn">Выйти</button>
+                        </form>
+                        {% if user.is_staff %}
+                            <a href="/admin/" class="admin-btn">Админ-панель</a>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div class="auth-buttons">
+                        <a href="{% url 'login' %}" class="login-btn">Вход</a>
+                        <a href="{% url 'register' %}" class="register-btn">Регистрация</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2024 "Корочки.есть". Портал онлайн-курсов дополнительного профессионального образования.</p>
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

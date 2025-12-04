@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Мои заявки - Корочки.есть{% endblock %}
+
+{% block content %}
+<div class="content-section">
+    <h1 class="section-title">Мои заявки</h1>
+    
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <div class="new-request-btn-container">
+        <a href="{% url 'create_request' %}" class="new-request-btn">+ Подать новую заявку</a>
+    </div>
+    
+    <div class="requests-list">
+        {% if requests %}
+            {% for req in requests %}
+            <div class="request-card">
+                <div class="request-header">
+                    <div>
+                        <h3 class="course-name">{{ req.course.name }}</h3>
+                        <p class="request-id">Заявка #{{ req.id }}</p>
+                    </div>
+                    <div>
+                        {% if req.status == 'new' %}
+                            <span class="status-badge status-new">Новая</span>
+                        {% elif req.status == 'in_progress' %}
+                            <span class="status-badge status-in-progress">В обучении</span>
+                        {% elif req.status == 'completed' %}
+                            <span class="status-badge status-completed">Завершено</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="request-details">
+                    <div class="detail-item">
+                        <p class="detail-label">Дата начала</p>
+                        <p class="detail-value">{{ req.desired_start_date|date:"d.m.Y" }}</p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Способ оплаты</p>
+                        <p class="detail-value">
+                            {% if req.payment_method == 'cash' %}
+                                Наличными
+                            {% else %}
+                                Переводом по номеру телефона
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="detail-item">
+                        <p class="detail-label">Дата создания</p>
+                        <p class="detail-value">{{ req.created_at|date:"d.m.Y H:i" }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-requests">
+                <p class="no-requests-text">У вас пока нет заявок на обучение</p>
+                <a href="{% url 'create_request' %}" class="first-request-btn">Подать первую заявку</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
